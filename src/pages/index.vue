@@ -3,6 +3,13 @@
     <div>
       <v-app-bar title="Kassensystem BV Altenstadt">
         <template #append>
+          <v-btn
+            :aria-label="isDark ? 'Helles Theme' : 'Dunkles Theme'"
+            color="surface-variant"
+            :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+            @click="toggleTheme"
+          />
+
           <v-btn color="surface-variant" icon="mdi-cog" @click="$router.push('/admin/login')" />
         </template>
       </v-app-bar>
@@ -34,13 +41,23 @@
 <script setup lang="ts">
   import type { Event } from '@/types/event.ts'
   import type { EventRegister } from '@/types/event_register.ts'
-  import { onMounted, ref } from 'vue'
+  import { computed, onMounted, ref } from 'vue'
+  import { useTheme } from 'vuetify'
   import { useFirestore } from '@/composable/useFirestore.ts'
 
   const { getActiveEventRegistersByEventId, getCurrentActiveEvent } = useFirestore()
   const items = ref<EventRegister[]>()
   const showError = ref(false)
   const errorMessage = ref('')
+
+  const theme = useTheme()
+  const isDark = computed(() => theme.global.current.value.dark)
+
+  function toggleTheme () {
+    const next = isDark.value ? 'light' : 'dark'
+    theme.change(next)
+    localStorage.setItem('theme', next)
+  }
 
   onMounted(async () => {
     showError.value = false
