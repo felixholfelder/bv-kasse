@@ -59,22 +59,9 @@
     localStorage.setItem('theme', next)
   }
 
-  function initTheme () {
-    try {
-      const saved = localStorage.getItem('theme')
-      if (saved === 'light' || saved === 'dark') {
-        theme.change(saved)
-      }
-    } catch {
-      // localStorage nicht verfügbar
-    }
-  }
-
   onMounted(async () => {
     showError.value = false
     errorMessage.value = ''
-
-    initTheme()
 
     try {
       const currentActiveEvent: Event = await getCurrentActiveEvent()
