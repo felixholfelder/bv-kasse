@@ -22,11 +22,19 @@
     }
     return total
   })
+
+  const totalSales = computed(() => {
+    let total = 0
+    for (const item of items.value) {
+      total += item.count
+    }
+    return total
+  })
 </script>
 
 <template>
   <div>
-    <v-app-bar title="Verkäufe">
+    <v-app-bar :title="`Verkäufe (${totalSales})`">
       <template #prepend>
         <v-btn icon="mdi-arrow-left" @click="$router.back()" />
       </template>
